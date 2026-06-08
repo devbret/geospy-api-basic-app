@@ -1,14 +1,16 @@
 # GeoSpy API Basic Application
 
-Processes a collection of local images, sends them to the [GeoSpy API](https://dev.geospy.ai/docs/routes#overview) for analysis and then visualizes the returned metadata in a browser.
+Analyzes a collection of local images with the [GeoSpy API](https://dev.geospy.ai/docs/routes#overview) and presents the resulting location metadata through an interactive visualization in the browser.
 
-## Overview
+## Application Overview
 
-The Python backend walks through an images directory, converts each image to base64 and submits it to the API. Afterwards collecting responses such as city, country, coordinates and explanatory context into a JSON file. The frontend then allows a user to upload that JSON file, rendering each image alongside its inferred location details and displays an interactive map using Leaflet with a marker pinpointing the predicted location.
+The Python backend scans an `images` directory, converts each supported file to base64 and submits it to the API for location analysis. It then collects the returned data, including the predicted city, country, coordinates as well as explanatory context and saves those responses into a JSON file.
 
-## Set Up Instructions
+The frontend allows a user to upload the generated JSON file and review results in a browser. For each image, it displays the inferred location details alongside the photo and renders an interactive Leaflet map with a marker pinpointing the predicted location.
 
-Below are the required software programs and instructions for installing and using this application.
+## Basic Setup Instructions
+
+Below are the required software programs and instructions for installing and using this application on a Linux machine.
 
 ### Programs Needed
 
@@ -22,27 +24,31 @@ Below are the required software programs and instructions for installing and usi
 
 2. Open a terminal
 
-3. Clone this repository using `git` by running the following command: `git clone git@github.com:devbret/geospy-api-basic-app.git`
+3. Clone this repository: `git clone git@github.com:devbret/geospy-api-basic-app.git`
 
-4. Navigate to the repo's directory by running: `cd geospy-api-basic-app`
+4. Navigate to the repo's directory: `cd geospy-api-basic-app`
 
-5. Create a virtual environment with this command: `python3 -m venv venv`
+5. Create a virtual environment: `python3 -m venv venv`
 
-6. Activate your virtual environment using: `source venv/bin/activate`
+6. Activate your virtual environment: `source venv/bin/activate`
 
-7. Install the needed dependencies for running the script: `pip install -r requirements.txt`
+7. Install the needed dependencies: `pip install -r requirements.txt`
 
 8. Add your photos to the `images` directory
 
 9. Open the `app.py` script in a text editor and enter your `API_TOKEN` value
 
-10. Run the program using this command: `python3 app.py`
+10. Run the program: `python3 app.py`
 
-11. Launch a local HTTP server to view the frontend UI: `python3 -m http.server`
+11. Launch an HTTP server: `python3 -m http.server`
 
-12. Visit the following URL in a modern web browser: `http://localhost:8000`
+12. View the frontend in a browser: `http://localhost:8000`
 
-13. To exit the virtual environment, type this command in the terminal: `deactivate`
+13. Upload the generated `api_responses.json` file in the browser interface
+
+14. When finished, close the HTTP server: `CTRL + c`
+
+15. Exit the virtual environment: `deactivate`
 
 ## Other Considerations
 
@@ -50,8 +56,12 @@ This repo is not being actively maintained because the GeoSpy API is no longer a
 
 Regardless, this project repo is intended to demonstrate an ability to do the following:
 
-- Analyze a batch of images to determine their likely geographic locations using an external AI-powered API
+- Process a folder of images, send each image to the GeoSpy API and save the predicted location data in a JSON file
 
-- Visualize results by displaying images, metadata and interactive maps showing predicted locations
+- Display GeoSpy results for each photo, including the predicted city, state, country, explanation, latitude and longitude
+
+- Let users upload the generated JSON file in the browser and visually review the location analysis for each image
+
+- Show each geolocated image on an interactive OpenStreetMap map with a marker at the predicted coordinates
 
 If you have any questions or would like to collaborate, please reach out either on GitHub or via [my website](https://bretbernhoft.com/).
