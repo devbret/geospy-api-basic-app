@@ -52,9 +52,11 @@ Below are the required software programs and instructions for installing and usi
 
 ## Other Considerations
 
-This repo is not being actively maintained because the GeoSpy API is no longer available to the general public. If you do decide to clone and use this application, you do so at your own risk.
+The sections below cover everything to know about this repo outside of setup and use. They explain the current maintenance status of the repo, specific abilities this project is meant to demonstrate, terms of the license it is released under and how to get in touch with the maintainer.
 
-Regardless, this project repo is intended to demonstrate an ability to do the following:
+### Abilities Demonstrated
+
+This project repo is intended to demonstrate an ability to do the following:
 
 - Process a folder of images, send each image to the GeoSpy API and save the predicted location data in a JSON file
 
@@ -63,5 +65,13 @@ Regardless, this project repo is intended to demonstrate an ability to do the fo
 - Let users upload the generated JSON file in the browser and visually review the location analysis for each image
 
 - Show each geolocated image on an interactive OpenStreetMap map with a marker at the predicted coordinates
+
+### No Longer Maintained
+
+This repo is not being actively maintained because the GeoSpy API is no longer available to the general public. If you do decide to clone and use this application, you do so at your own risk.
+
+### License Information
+
+This repo is distributed under the MIT License. Which lets anyone use, modify, merge, publish, sublicense or sell the software free of charge, including in commercial work, so long as the copyright and permission notices are kept in all copies or substantial portions of the software. The code is otherwise provided as is, without warranty of any kind and the copyright holder is not liable for any claim or damages arising from its use.
 
 If you have any questions or would like to collaborate, please reach out either on GitHub or via [my website](https://bretbernhoft.com/).
